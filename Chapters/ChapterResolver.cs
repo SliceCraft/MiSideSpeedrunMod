@@ -76,8 +76,9 @@ internal static class ChapterResolver
         Register(ChapterKey.Reboot, "REBOOT", "Scene 15 - BasementAndDeath", order: 21);
         Register(ChapterKey.LeaveTheCore, "LEAVE THE CORE", "Scene 15 - BasementAndDeath", order: 22, levelLoad: 1);
         Register(ChapterKey.MainEnding, "THE END", "Scene 16 - TheEnd", order: 23);
-        Register(ChapterKey.StayEnding, "THE END (STAY)", "Scene 16 - TheEnd", order: 24, levelLoad: 1, isPlayable: false);
-        Register(ChapterKey.SafeEnding, "THE END (SAFE)", "Scene 16 - TheEnd", order: 25, levelLoad: 2, isPlayable: false);
+        // Scene 16 has no entry list. A stale levelLoad would resolve Stay or Safe.
+        Register(ChapterKey.StayEnding, "THE END (STAY)", "Scene 16 - TheEnd", order: 24, levelLoad: 1, isPlayable: false, inSceneIndex: false);
+        Register(ChapterKey.SafeEnding, "THE END (SAFE)", "Scene 16 - TheEnd", order: 25, levelLoad: 2, isPlayable: false, inSceneIndex: false);
     }
 
     internal static GameChapter ResolveChapter(string scene)
@@ -158,7 +159,8 @@ internal static class ChapterResolver
         bool isFastReloadable = false,
         int levelLoad = 0,
         string nameSave = null,
-        IEnumerable<MinigameKey> supportedMinigames = null)
+        IEnumerable<MinigameKey> supportedMinigames = null,
+        bool inSceneIndex = true)
     {
         var id = key.ToString();
         var chapter = new GameChapter(
@@ -176,7 +178,7 @@ internal static class ChapterResolver
         All.Add(chapter);
         ByKey[key] = chapter;
 
-        if (!string.IsNullOrEmpty(sceneName))
+        if (inSceneIndex && !string.IsNullOrEmpty(sceneName))
         {
             ByScene.TryAdd((sceneName, levelLoad), chapter);
         }

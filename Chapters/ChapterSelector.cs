@@ -87,10 +87,18 @@ public static class ChapterSelector
             case LoadPhase.WaitingForScene when scene.name == SceneName(_chapter):
                 FinishEnter(mode);
                 return;
+
+            case LoadPhase.WaitingForMenu:
+            case LoadPhase.WaitingForScene:
+                return;
         }
 
-        ClearChapter();
         var loaded = ChapterResolver.ResolveChapter(scene.name);
+        if (loaded.Key == ChapterKey.None)
+        {
+            return;
+        }
+
         ChangeChapter(loaded, MinigameKey.None, mode);
     }
 
