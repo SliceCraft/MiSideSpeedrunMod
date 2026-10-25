@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MenuLib.API;
 using MenuLib.API.Factories;
-using SpeedrunMod.Practice.Chapters;
+using SpeedrunMod.Chapters;
 
 namespace SpeedrunMod.Menus;
 

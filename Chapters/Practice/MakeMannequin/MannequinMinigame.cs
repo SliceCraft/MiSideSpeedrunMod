@@ -1,8 +1,10 @@
+using SpeedrunMod.Chapters.Minigames;
+using SpeedrunMod.Chapters;
 using UnityEngine;
 
-namespace SpeedrunMod.Practice.Minigames;
+namespace SpeedrunMod.Chapters.Practice.MakeMannequin;
 
-public static class MannequinMinigame
+public class MannequinMinigame : IMinigameRun
 {
     private static bool _loadQueued;
     private static bool _automateLoadQueued;
@@ -12,6 +14,10 @@ public static class MannequinMinigame
     {
         _loadQueued = true;
     }
+
+    public void Begin() => QueueLoad();
+
+    public void Tick() => Update();
 
     internal static void Update()
     {

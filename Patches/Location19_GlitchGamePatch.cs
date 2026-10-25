@@ -1,6 +1,7 @@
 using HarmonyLib;
-using SpeedrunMod.Practice.Chapters;
-using SpeedrunMod.Practice.Minigames;
+using SpeedrunMod.Chapters;
+using SpeedrunMod.Chapters.Minigames;
+using SpeedrunMod.Chapters.Practice.ReadingBooks;
 
 namespace SpeedrunMod.Patches;
 

@@ -4,7 +4,8 @@ using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 using SpeedrunMod.Configs;
 using SpeedrunMod.Events;
-using SpeedrunMod.Practice.Chapters;
+using SpeedrunMod.Chapters;
+using SpeedrunMod.Chapters.Practice;
 using SpeedrunMod.Utils;
 
 namespace SpeedrunMod;
@@ -32,6 +33,7 @@ internal class Plugin : BasePlugin
         MenuInitializedEvent.RegisterEvent();
         PauseMenuInitializedEvent.RegisterEvent();
         ChapterSelector.Initialize();
+        PracticeManager.Initialize();
 
         VersionChecker.CheckForUpdatesAsync();
 

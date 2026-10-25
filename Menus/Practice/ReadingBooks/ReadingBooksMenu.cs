@@ -1,9 +1,10 @@
 using MenuLib.API;
 using MenuLib.API.Factories;
-using SpeedrunMod.Practice.Chapters;
-using SpeedrunMod.Practice.Minigames;
+using SpeedrunMod.Chapters;
+using SpeedrunMod.Chapters.Minigames;
+using SpeedrunMod.Chapters.Practice.ReadingBooks;
 
-namespace SpeedrunMod.Menus.Practice;
+namespace SpeedrunMod.Menus.Practice.ReadingBooks;
 
 public static class ReadingBooksMenu
 {

@@ -1,9 +1,9 @@
 using MenuLib.API;
 using MenuLib.API.Factories;
-using SpeedrunMod.Practice.Chapters;
-using SpeedrunMod.Practice.Minigames;
+using SpeedrunMod.Chapters;
+using SpeedrunMod.Chapters.Minigames;
 
-namespace SpeedrunMod.Menus.Practice;
+namespace SpeedrunMod.Menus.Practice.StartOfGame;
 
 public static class StartOfGamePracticeMenu
 {

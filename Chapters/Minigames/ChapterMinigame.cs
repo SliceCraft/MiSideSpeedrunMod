@@ -1,4 +1,4 @@
-namespace SpeedrunMod.Practice.Minigames;
+namespace SpeedrunMod.Chapters.Minigames;
 
 public sealed class ChapterMinigame
 {

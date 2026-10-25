@@ -1,10 +1,12 @@
+using SpeedrunMod.Chapters.Minigames;
+using SpeedrunMod.Chapters;
 using SpeedrunMod.Utils;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace SpeedrunMod.Practice.Minigames;
+namespace SpeedrunMod.Chapters.Practice.ReadingBooks;
 
-public static class MilaMinigames
+public class MilaMinigames : IMinigameRun
 {
     public enum MilaMinigameModes
     {
@@ -44,6 +46,17 @@ public static class MilaMinigames
         Queue.EnqueueWait(seconds: 3f);
         Queue.Enqueue(Load);
     }
+
+    public static void GameEnded(Location19_GlitchGame game)
+    {
+        TimeUtil.MultiplyTimeScale(10);
+        game.eventReady = new UnityEvent();
+        HideCamera();
+    }
+
+    public void Begin() => QueueLoad();
+
+    public void Tick() => Update();
 
     internal static void Update()
     {
@@ -183,12 +196,5 @@ public static class MilaMinigames
         Location19_GlitchGame game = go.GetComponent<Location19_GlitchGame>();
 
         QueueStartGame(game);
-    }
-
-    public static void GameEnded(Location19_GlitchGame game)
-    {
-        TimeUtil.MultiplyTimeScale(10);
-        game.eventReady = new UnityEvent();
-        HideCamera();
     }
 }

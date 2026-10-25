@@ -1,9 +1,11 @@
+using SpeedrunMod.Chapters.Minigames;
+using SpeedrunMod.Chapters;
 using SpeedrunMod.Utils;
 using UnityEngine;
 
-namespace SpeedrunMod.Practice.Minigames;
+namespace SpeedrunMod.Chapters.Practice.StartOfGame;
 
-public static class TamagotchiFullMinigame
+public class TamagotchiFullMinigame : IMinigameRun
 {
     private static readonly ActionQueue Queue = new();
 
@@ -21,6 +23,27 @@ public static class TamagotchiFullMinigame
 
         Queue.EnqueueWait(seconds: 0.5f);
         Queue.Enqueue(Load);
+    }
+
+    public static void TamagotchiLoaded()
+    {
+        // Once the tamagotchi game has been loaded we can reset the timescale and enable the camera again
+        TimeUtil.ResetTimeScale();
+        _camera.gameObject.active = true;
+    }
+
+    public void Begin() => QueueLoad();
+
+    public void Tick() => Update();
+
+    public void OnChapterResolved(GameChapter chapter)
+    {
+        switch (chapter.Key)
+        {
+            case ChapterKey.InsideTheGame:
+                ChapterSelector.Load(ChapterKey.StartOfTheGame, MinigameKey.TamagotchiFull);
+                break;
+        }
     }
 
     internal static void Update()
@@ -98,12 +121,5 @@ public static class TamagotchiFullMinigame
 
         Transform gameTransform = gameWorld.gameObject.transform;
         gameTransform.Find("CutScenes/CutScene 1 (ДЕНЬ 1)").gameObject.active = false;
-    }
-
-    public static void TamagotchiLoaded()
-    {
-        // Once the tamagotchi game has been loaded we can reset the timescale and enable the camera again
-        TimeUtil.ResetTimeScale();
-        _camera.gameObject.active = true;
     }
 }

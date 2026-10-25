@@ -1,4 +1,4 @@
-namespace SpeedrunMod.Practice.Chapters;
+namespace SpeedrunMod.Chapters;
 
 public enum ChapterKey
 {

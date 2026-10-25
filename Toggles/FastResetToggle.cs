@@ -1,8 +1,8 @@
 using SpeedrunMod.Configs;
 using SpeedrunMod.Menus.Keybinds;
 using SpeedrunMod.Notifications;
-using SpeedrunMod.Practice.Chapters;
-using SpeedrunMod.Practice.Minigames;
+using SpeedrunMod.Chapters;
+using SpeedrunMod.Chapters.Minigames;
 using SpeedrunMod.Utils;
 using UnityEngine;
 

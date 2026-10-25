@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using SpeedrunMod.Practice.Minigames;
+using SpeedrunMod.Chapters.Minigames;
 
-namespace SpeedrunMod.Practice.Chapters;
+namespace SpeedrunMod.Chapters;
 
 internal static class ChapterResolver
 {

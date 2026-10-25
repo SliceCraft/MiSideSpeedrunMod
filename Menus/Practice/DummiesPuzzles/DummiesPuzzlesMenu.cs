@@ -1,9 +1,10 @@
 using MenuLib.API;
 using MenuLib.API.Factories;
-using SpeedrunMod.Practice.Chapters;
-using SpeedrunMod.Practice.Minigames;
+using SpeedrunMod.Chapters;
+using SpeedrunMod.Chapters.Minigames;
+using SpeedrunMod.Chapters.Practice.DummiesPuzzles;
 
-namespace SpeedrunMod.Menus.Practice;
+namespace SpeedrunMod.Menus.Practice.DummiesPuzzles;
 
 public class DummiesPuzzlesMenu
 {

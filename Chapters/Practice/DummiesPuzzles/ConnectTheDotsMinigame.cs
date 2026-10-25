@@ -1,11 +1,13 @@
+using SpeedrunMod.Chapters.Minigames;
+using SpeedrunMod.Chapters;
 using SpeedrunMod.Utils;
 using UnityEngine;
 using UnityEngine.Events;
 using Object = UnityEngine.Object;
 
-namespace SpeedrunMod.Practice.Minigames;
+namespace SpeedrunMod.Chapters.Practice.DummiesPuzzles;
 
-internal class ConnectTheDotsMinigame
+internal class ConnectTheDotsMinigame : IMinigameRun
 {
     private static readonly ActionQueue Queue = new();
 
@@ -23,9 +25,38 @@ internal class ConnectTheDotsMinigame
         Queue.Enqueue(Load);
     }
 
+    public void Begin() => QueueLoad();
+
+    public void Tick() => Update();
+
     internal static void Update()
     {
         Queue.Tick();
+    }
+
+    internal static void PlayNextGame(float delaySeconds = 2f)
+    {
+        if (SwitchGames) PlayingGame = PlayingGame == 1 ? 2 : 1;
+
+        if (PlayingGame == 1)
+        {
+            PlayingGame = 1;
+            GameObject game = PlayGame(_lever1Object, _lever1Clone);
+            GameObject gameLines = game.transform.Find("GameLines 1/Interface Lines").gameObject;
+            gameLines.active = true;
+            _lever1Object = game;
+        }
+        else
+        {
+            GameObject game = PlayGame(_lever2Object, _lever2Clone);
+            GameObject gameLines = game.transform.Find("GameLines 2/Interface Lines").gameObject;
+            gameLines.active = true;
+            _lever2Object = game;
+        }
+
+        TimeUtil.MultiplyTimeScale(10);
+        Queue.EnqueueWait(seconds: delaySeconds);
+        Queue.Enqueue(GameStart);
     }
 
     private static void Load()
@@ -87,31 +118,6 @@ internal class ConnectTheDotsMinigame
         TimeUtil.MultiplyTimeScale(10);
 
         PlayNextGame(delaySeconds: 5f);
-    }
-
-    internal static void PlayNextGame(float delaySeconds = 2f)
-    {
-        if (SwitchGames) PlayingGame = PlayingGame == 1 ? 2 : 1;
-
-        if (PlayingGame == 1)
-        {
-            PlayingGame = 1;
-            GameObject game = PlayGame(_lever1Object, _lever1Clone);
-            GameObject gameLines = game.transform.Find("GameLines 1/Interface Lines").gameObject;
-            gameLines.active = true;
-            _lever1Object = game;
-        }
-        else
-        {
-            GameObject game = PlayGame(_lever2Object, _lever2Clone);
-            GameObject gameLines = game.transform.Find("GameLines 2/Interface Lines").gameObject;
-            gameLines.active = true;
-            _lever2Object = game;
-        }
-
-        TimeUtil.MultiplyTimeScale(10);
-        Queue.EnqueueWait(seconds: delaySeconds);
-        Queue.Enqueue(GameStart);
     }
 
     private static GameObject PlayGame(GameObject objectToDestroy, GameObject cloneToPrepare)

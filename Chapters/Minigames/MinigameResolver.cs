@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SpeedrunMod.Practice.Minigames;
+namespace SpeedrunMod.Chapters.Minigames;
 
 internal static class MinigameResolver
 {

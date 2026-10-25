@@ -1,9 +1,11 @@
+using SpeedrunMod.Chapters.Minigames;
+using SpeedrunMod.Chapters;
 using SpeedrunMod.Utils;
 using UnityEngine;
 
-namespace SpeedrunMod.Practice.Minigames;
+namespace SpeedrunMod.Chapters.Practice.StartOfGame;
 
-public static class TamagotchiCuttingMinigame
+public class TamagotchiCuttingMinigame : IMinigameRun
 {
     private static bool _loadQueued;
     private static GameObject _cookingClone;
@@ -14,6 +16,10 @@ public static class TamagotchiCuttingMinigame
     {
         _loadQueued = true;
     }
+
+    public void Begin() => QueueLoad();
+
+    public void Tick() => Update();
 
     internal static void Update()
     {
