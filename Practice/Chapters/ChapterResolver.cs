@@ -21,7 +21,6 @@ internal static class ChapterResolver
 
     static ChapterResolver()
     {
-        // TODO: check for fast reloadable chapters
         Register(ChapterKey.None, "NONE", string.Empty, order: -1, isPlayable: false);
         Register(ChapterKey.Loading, "LOADING", "SceneLoading", order: -2, isPlayable: false);
         Register(ChapterKey.MainMenu, "MAIN MENU", "SceneMenu", order: 0, isPlayable: false);
@@ -43,14 +42,14 @@ internal static class ChapterResolver
         Register(ChapterKey.Cappie, "CAPPIE", "Scene 7 - Backrooms", order: 8, levelLoad: 1);
         Register(ChapterKey.TheLoop, "THE LOOP", "Scene 8 - ReRooms", order: 9);
 
-        Register(
-            ChapterKey.ChibiMita,
-            "CHIBI MITA",
-            "Scene 9 - ChibiMita",
-            order: 10,
-            supportedMinigames: new[] { MinigameKey.MakeMannequin });
+        Register(ChapterKey.ChibiMita, "CHIBI MITA", "Scene 9 - ChibiMita", order: 10);
 
-        Register(ChapterKey.ManekenWorld, "MANEKEN WORLD", "Scene 10 - ManekenWorld", order: 11);
+        Register(
+            ChapterKey.ManekenWorld,
+            "MANEKEN WORLD",
+            "Scene 10 - ManekenWorld",
+            order: 11,
+            supportedMinigames: new[] { MinigameKey.MakeMannequin });
 
         Register(
             ChapterKey.DummiesAndForgottenPuzzles,
@@ -81,16 +80,6 @@ internal static class ChapterResolver
         Register(ChapterKey.SafeEnding, "THE END (SAFE)", "Scene 16 - TheEnd", order: 25, levelLoad: 2, isPlayable: false);
     }
 
-    internal static string ResolveScene(GameChapter chapter, ChapterMinigame minigame)
-    {
-        if (minigame != null && minigame.Key != MinigameKey.None && !string.IsNullOrEmpty(minigame.SceneName))
-        {
-            return minigame.SceneName;
-        }
-
-        return chapter != null ? chapter.SceneName : string.Empty;
-    }
-
     internal static GameChapter ResolveChapter(string scene)
     {
         return ResolveChapter(scene, GlobalGame.levelLoad);
@@ -104,16 +93,6 @@ internal static class ChapterResolver
         }
 
         return Get(ChapterKey.None);
-    }
-
-    internal static ChapterMinigame ResolveMinigame(GameChapter chapter, ChapterMinigame minigame)
-    {
-        if (minigame == null || minigame.Key == MinigameKey.None || chapter == null || !chapter.IsPlayable)
-        {
-            return MinigameResolver.None;
-        }
-
-        return chapter.SupportsMinigame(minigame) ? minigame : MinigameResolver.None;
     }
 
     internal static GameChapter ResolvePreviousChapter(GameChapter chapter)

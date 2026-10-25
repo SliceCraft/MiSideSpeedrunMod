@@ -1,5 +1,5 @@
 using HarmonyLib;
-using SpeedrunMod.Practice;
+using SpeedrunMod.Practice.Chapters;
 using SpeedrunMod.Practice.Minigames;
 
 namespace SpeedrunMod.Patches;
@@ -11,7 +11,7 @@ public class Tamagotchi_MainPatch
     [HarmonyPrefix]
     public static void GameStartPatch()
     {
-        if (PracticeManager.CurrentMinigame != null && PracticeManager.CurrentMinigame.Key == MinigameKey.TamagotchiFull)
+        if (ChapterSelector.CurrentMinigame != null && ChapterSelector.CurrentMinigame.Key == MinigameKey.TamagotchiFull)
         {
             TamagotchiFullMinigame.TamagotchiLoaded();
         }

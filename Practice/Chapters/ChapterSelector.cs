@@ -7,145 +7,123 @@ namespace SpeedrunMod.Practice.Chapters;
 
 public static class ChapterSelector
 {
-    private static ChapterKey _queuedChapterId = ChapterKey.None;
-    private static MinigameKey _queuedMinigameId = MinigameKey.None;
+    private static ChapterKey _pendingChapter = ChapterKey.None;
+    private static MinigameKey _pendingMinigame = MinigameKey.None;
+    private static ChapterKey _loadingChapter = ChapterKey.None;
+    private static MinigameKey _loadingMinigame = MinigameKey.None;
 
-    internal static bool IsQueued => _queuedChapterId != ChapterKey.None;
+    internal static bool IsLoading =>
+        _pendingChapter != ChapterKey.None || _loadingChapter != ChapterKey.None;
 
-    internal static GameChapter CurrentChapter { get; set; } = ChapterResolver.None;
+    internal static GameChapter CurrentChapter { get; private set; } = ChapterResolver.None;
 
-    internal static ChapterMinigame CurrentMinigame { get; set; } = MinigameResolver.None;
+    internal static ChapterMinigame CurrentMinigame { get; private set; } = MinigameResolver.None;
 
     internal static void Initialize()
     {
-        Reset(force: true);
+        CurrentChapter = ChapterResolver.None;
+        CurrentMinigame = MinigameResolver.None;
         SceneLoadedEvent.SceneLoaded += OnSceneLoad;
+    }
+
+    internal static void Load(ChapterKey chapterId, MinigameKey minigameId = MinigameKey.None)
+    {
+        var chapter = ChapterResolver.Get(chapterId);
+        if (chapter == null || !chapter.IsPlayable)
+        {
+            Plugin.Log.LogWarning($"ChapterSelector.Load: {chapterId} is not playable");
+            return;
+        }
+
+        var minigame = MinigameResolver.Get(minigameId);
+        if (minigameId != MinigameKey.None && (minigame.Key != minigameId || !chapter.SupportsMinigame(minigame)))
+        {
+            Plugin.Log.LogWarning($"ChapterSelector.Load: {chapter.DisplayName} does not support {minigameId}");
+            return;
+        }
+
+        if (OnMainMenu() || CanFastReload(chapter, minigameId))
+        {
+            Enter(chapter, minigameId);
+            return;
+        }
+
+        var controller = GameUtil.GetGameController();
+        if (controller == null)
+        {
+            Plugin.Log.LogWarning($"ChapterSelector.Load: no game controller, {chapter.DisplayName} was not loaded");
+            return;
+        }
+
+        _pendingChapter = chapter.Key;
+        _pendingMinigame = minigameId;
+        controller.ExitGame();
     }
 
     private static void OnSceneLoad(Scene scene, LoadSceneMode mode)
     {
-        if (!IsQueued)
+        if (_pendingChapter != ChapterKey.None && scene.name == MainMenuScene())
         {
-            CurrentChapter = ChapterResolver.ResolveChapter(scene.name);
-            CurrentMinigame = ChapterResolver.ResolveMinigame(CurrentChapter, CurrentMinigame);
-
-            Plugin.Log.LogInfo($"ChapterSelector.OnSceneLoaded: scene={scene.name}, mode={mode}, is queued={IsQueued}, current chapter={CurrentChapter}");
-
+            var chapter = ChapterResolver.Get(_pendingChapter);
+            var minigame = _pendingMinigame;
+            _pendingChapter = ChapterKey.None;
+            _pendingMinigame = MinigameKey.None;
+            Plugin.Log.LogInfo($"ChapterSelector.OnSceneLoad: menu arrived, entering {chapter} minigame={minigame}");
+            Enter(chapter, minigame);
             return;
         }
 
-        var loadedScene = ChapterResolver.ResolveChapter(scene.name);
-        if (loadedScene != null && loadedScene.Key == ChapterKey.MainMenu)
-        {
-            Plugin.Log.LogInfo($"ChapterSelector.OnSceneLoaded: scene={scene.name}, mode={mode}, queued chapter={_queuedChapterId}, queued minigame={_queuedMinigameId}");
-
-            Load(_queuedChapterId, _queuedMinigameId);
-            
-            _queuedChapterId = ChapterKey.None;
-            _queuedMinigameId = MinigameKey.None;
-        }
-    }
-
-    internal static void NewGame()
-    {
-        Load(ChapterKey.StartOfTheGame);
-    }
-
-    internal static void RestartChapter()
-    {
-        Load(CurrentChapter, CurrentMinigame);
-    }
-
-    internal static void Reset(bool force = false)
-    {
-        if (IsQueued && !force)
+        if (scene.name == ChapterResolver.Get(ChapterKey.Loading).SceneName)
         {
             return;
         }
 
-        CurrentChapter = ChapterResolver.Get(ChapterKey.None);
-        CurrentMinigame = MinigameResolver.Get(MinigameKey.None);
-        
-        _queuedChapterId = ChapterKey.None;
-        _queuedMinigameId = MinigameKey.None;
+        if (_loadingChapter != ChapterKey.None && scene.name == ChapterResolver.Get(_loadingChapter).SceneName)
+        {
+            CurrentChapter = ChapterResolver.Get(_loadingChapter);
+            CurrentMinigame = MinigameResolver.Get(_loadingMinigame);
+            var minigame = _loadingMinigame;
+            _loadingChapter = ChapterKey.None;
+            _loadingMinigame = MinigameKey.None;
+            Plugin.Log.LogInfo(
+                $"ChapterSelector.OnSceneLoad: arrived {CurrentChapter} minigame={CurrentMinigame} mode={mode}");
+            if (minigame != MinigameKey.None)
+            {
+                PracticeManager.Begin(minigame);
+            }
+
+            return;
+        }
+
+        _loadingChapter = ChapterKey.None;
+        _loadingMinigame = MinigameKey.None;
+        var arrived = ChapterResolver.ResolveChapter(scene.name);
+        if (PracticeManager.Continue(arrived))
+        {
+            return;
+        }
+
+        CurrentChapter = arrived;
+        CurrentMinigame = MinigameResolver.None;
     }
 
-    internal static void Load(string scene, bool fullReload = false)
+    private static void Enter(GameChapter chapter, MinigameKey minigame)
     {
-        var chapter = ChapterResolver.ResolveChapter(scene);
-        if (!chapter.IsPlayable)
-        {
-            Plugin.Log.LogWarning($"ChapterSelector.Load: unsupported scene={scene}");
-            return;
-        }
+        _loadingChapter = chapter.Key;
+        _loadingMinigame = minigame;
+        Plugin.Log.LogInfo(
+            $"ChapterSelector.Enter: {chapter} scene={chapter.SceneName} levelLoad={chapter.LevelLoad} minigame={minigame}");
 
-        Load(chapter, MinigameResolver.None, fullReload);
+        GlobalGame.LoadingLevel = chapter.SceneName;
+        GlobalGame.nameLoadedScene = chapter.SceneName;
+        GlobalGame.levelLoad = chapter.LevelLoad;
+        GlobalGame.playWorld = false;
+        GlobalGame.timeGameplay = false;
+        Location4ChangeSide.ResetData();
+        SceneManager.LoadScene(ChapterResolver.Get(ChapterKey.Loading).SceneName);
     }
 
-    internal static void Load(ChapterKey chapterId, MinigameKey minigameId = MinigameKey.None, bool fullReload = false)
-    {
-        var chapter = ChapterResolver.Get(chapterId);
-        var minigame = MinigameResolver.Get(minigameId);
-
-        if (chapter == null || minigame == null)
-        {
-            Plugin.Log.LogWarning($"ChapterSelector.Load: unsupported chapter={chapterId}, minigame={minigameId}");
-            return;
-        }
-
-        Load(chapter, minigame, fullReload);
-    }
-
-    internal static void Load(GameChapter chapter, bool fullReload = false)
-    {
-        var minigame = MinigameResolver.None;
-
-        if (chapter == null || minigame == null)
-        {
-            Plugin.Log.LogWarning($"ChapterSelector.Load: unsupported chapter={chapter?.Id}");
-            return;
-        }
-
-        Load(chapter, minigame, fullReload);
-    }
-
-    internal static void Load(GameChapter chapter, ChapterMinigame minigame, bool fullReload = false)
-    {
-        if (chapter == null || minigame == null)
-        {
-            Plugin.Log.LogWarning($"ChapterSelector.Load: unsupported chapter={chapter?.Id}, minigame={minigame?.Key}");
-            return;
-        }
-
-        var scene = ChapterResolver.ResolveScene(chapter, minigame);
-        if (string.IsNullOrEmpty(scene))
-        {
-            Plugin.Log.LogWarning($"ChapterSelector.Load: unsupported pair chapter={chapter.Id}, minigame={minigame}");
-            return;
-        }
-
-        var resolvedMinigame = ChapterResolver.ResolveMinigame(chapter, minigame);
-        QueueLoad(chapter, resolvedMinigame, fullReload);
-    }
-
-    private static void QueueLoad(GameChapter chapter, ChapterMinigame minigame, bool fullReload)
-    {
-        var isFastReloadable = IsFastReloadable(chapter, minigame);
-
-        Plugin.Log.LogInfo($"ChapterSelector.QueueLoad: is fast reloadable={isFastReloadable}, fullReload={fullReload}, scene={chapter.SceneName}, chapter={chapter.Id}, minigame={minigame}");
-
-        if (!fullReload && (isFastReloadable || !GameUtil.IsInGame()))
-        {
-            DispatchLoad(chapter, minigame);
-            return;
-        }
-
-        _queuedChapterId = chapter.Key;
-        _queuedMinigameId = minigame.Key;
-        GameUtil.GetGameController().ExitGame();
-    }
-
-    private static bool IsFastReloadable(GameChapter target, ChapterMinigame minigame)
+    private static bool CanFastReload(GameChapter target, MinigameKey minigameId)
     {
         if (CurrentChapter == null || target == null)
         {
@@ -157,25 +135,11 @@ public static class ChapterSelector
             return false;
         }
 
+        var minigame = minigameId == MinigameKey.None ? null : MinigameResolver.Get(minigameId);
         return target.CanFastReload(minigame);
     }
 
-    private static void DispatchLoad(GameChapter chapter, ChapterMinigame minigame)
-    {
-        Plugin.Log.LogInfo($"ChapterSelector.DispatchLoad: scene={chapter.SceneName}, chapter={chapter.Id}, minigame={minigame}");
+    private static bool OnMainMenu() => SceneManager.GetActiveScene().name == MainMenuScene();
 
-        CurrentChapter = chapter;
-        CurrentMinigame = minigame;
-        PracticeManager.OnChapterLoad(chapter, minigame);
-
-        GlobalGame.LoadingLevel = chapter.SceneName;
-        GlobalGame.nameLoadedScene = chapter.SceneName;
-        GlobalGame.levelLoad = chapter.LevelLoad;
-        GlobalGame.playWorld = false;
-        GlobalGame.timeGameplay = false;
-        Location4ChangeSide.ResetData();
-
-        SceneManager.LoadScene("SceneLoading");
-        Plugin.Log.LogInfo($"ChapterSelector.DispatchLoad: levelLoad={chapter.LevelLoad} nameSave={chapter.NameSave}");
-    }
+    private static string MainMenuScene() => ChapterResolver.Get(ChapterKey.MainMenu).SceneName;
 }

@@ -2,6 +2,7 @@ using SpeedrunMod.Configs;
 using SpeedrunMod.Menus.Keybinds;
 using SpeedrunMod.Notifications;
 using SpeedrunMod.Practice.Chapters;
+using SpeedrunMod.Practice.Minigames;
 using SpeedrunMod.Utils;
 using UnityEngine;
 
@@ -25,6 +26,12 @@ internal static class FastResetToggle
     {
         if (!FastResetConfig.EnableFastReset.Value) return;
         if (KeybindCapture.IsCapturing()) return;
+        if (ChapterSelector.IsLoading)
+        {
+            _holdStartRealtime = null;
+            _lastPreviewRealtime = null;
+            return;
+        }
         if (!GameUtil.IsInGame()) return;
 
         var chapterKey = FastResetConfig.ResetChapterKey.Value;
@@ -45,6 +52,7 @@ internal static class FastResetToggle
         var elapsed = Time.realtimeSinceStartup - _holdStartRealtime.Value;
         var holdNeeded = FastResetConfig.HoldSeconds.Value;
         var action = ResolveAction();
+        var target = ChapterFor(action);
 
         if (elapsed < holdNeeded)
         {
@@ -54,8 +62,7 @@ internal static class FastResetToggle
 
             _lastPreviewRealtime = now;
             var remaining = Mathf.Max(0f, holdNeeded - elapsed);
-            var preview = BuildNotificationMessage(action, remaining);
-            
+            var preview = Preview(target, remaining);
             if (!string.IsNullOrEmpty(preview))
             {
                 NotificationManager.Show(new NotificationMessage(preview));
@@ -67,47 +74,16 @@ internal static class FastResetToggle
         _holdStartRealtime = null;
         _lastPreviewRealtime = null;
 
-        switch (action)
+        if (target == null || !target.IsPlayable)
         {
-            case FastResetAction.NewGame:
-                ChapterSelector.NewGame();
-                return;
-            case FastResetAction.PreviousChapter:
-            {
-                var previousChapter = ChapterResolver.ResolvePreviousChapter(ChapterSelector.CurrentChapter);
-                if (previousChapter == null || !previousChapter.IsPlayable)
-                {
-                    Plugin.Log.LogWarning($"FastResetToggle.Update: no previous chapter found for {ChapterSelector.CurrentChapter}");
-                    return;
-                }
-
-                ChapterSelector.Load(previousChapter);
-                return;
-            }
-            case FastResetAction.NextChapter:
-            {
-                var nextChapter = ChapterResolver.ResolveNextChapter(ChapterSelector.CurrentChapter);
-                if (nextChapter == null || !nextChapter.IsPlayable)
-                {
-                    Plugin.Log.LogWarning($"FastResetToggle.Update: no next chapter found for {ChapterSelector.CurrentChapter}");
-                    return;
-                }
-
-                ChapterSelector.Load(nextChapter);
-                return;
-            }
-            case FastResetAction.RestartChapter:
-            {
-                if (ChapterSelector.CurrentChapter == null || !ChapterSelector.CurrentChapter.IsPlayable)
-                {
-                    Plugin.Log.LogWarning($"FastResetToggle.Update: current chapter '{ChapterSelector.CurrentChapter}' is not playable");
-                    return;
-                }
-
-                ChapterSelector.RestartChapter();
-                return;
-            }
+            Plugin.Log.LogWarning($"FastResetToggle.Update: {action} has no playable chapter");
+            return;
         }
+
+        var minigame = action == FastResetAction.RestartChapter && ChapterSelector.CurrentMinigame != null
+            ? ChapterSelector.CurrentMinigame.Key
+            : MinigameKey.None;
+        ChapterSelector.Load(target.Key, minigame);
     }
 
     private static FastResetAction ResolveAction()
@@ -122,45 +98,33 @@ internal static class FastResetToggle
         return FastResetAction.RestartChapter;
     }
 
-    private static string BuildNotificationMessage(FastResetAction action, float secondsRemaining)
+    private static GameChapter ChapterFor(FastResetAction action)
     {
-        var prefix = $"Fast reset in {secondsRemaining:F0} s";
-
         switch (action)
         {
-            case FastResetAction.PreviousChapter:
-            {
-                var previousChapter = ChapterResolver.ResolvePreviousChapter(ChapterSelector.CurrentChapter);
-                return previousChapter != null && previousChapter.IsPlayable
-                    ? $"{prefix}: load previous chapter '{previousChapter.DisplayName}'"
-#if DEBUG
-                    : $"{prefix}: chapter '{previousChapter?.DisplayName ?? "null"}' is not valid";
-#else
-                    : string.Empty;
-#endif
-            }
-            case FastResetAction.NextChapter:
-            {
-                var nextChapter = ChapterResolver.ResolveNextChapter(ChapterSelector.CurrentChapter);
-                return nextChapter != null && nextChapter.IsPlayable
-                    ? $"{prefix}: load next chapter '{nextChapter.DisplayName}'"
-#if DEBUG
-                    : $"{prefix}: chapter '{nextChapter?.DisplayName ?? "null"}' is not valid";
-#else
-                    : string.Empty;
-#endif
-            }
             case FastResetAction.NewGame:
-                return $"{prefix}: start new game";
-            case FastResetAction.RestartChapter:
+                return ChapterResolver.Get(ChapterKey.StartOfTheGame);
+            case FastResetAction.PreviousChapter:
+                return ChapterResolver.ResolvePreviousChapter(ChapterSelector.CurrentChapter);
+            case FastResetAction.NextChapter:
+                return ChapterResolver.ResolveNextChapter(ChapterSelector.CurrentChapter);
             default:
-                return ChapterSelector.CurrentChapter != null && ChapterSelector.CurrentChapter.IsPlayable
-                    ? $"{prefix}: restart chapter '{ChapterSelector.CurrentChapter.DisplayName}'"
-#if DEBUG
-                    : $"{prefix}: chapter '{ChapterSelector.CurrentChapter?.DisplayName ?? "null"}' is not valid";
-#else
-                    : string.Empty;
-#endif
+                return ChapterSelector.CurrentChapter;
         }
+    }
+
+    private static string Preview(GameChapter target, float secondsRemaining)
+    {
+        var prefix = $"Fast reset in {secondsRemaining:F0} s";
+        if (target != null && target.IsPlayable)
+        {
+            return $"{prefix}: {target.DisplayName}";
+        }
+
+#if DEBUG
+        return $"{prefix}: chapter '{target?.DisplayName ?? "null"}' is not valid";
+#else
+        return string.Empty;
+#endif
     }
 }

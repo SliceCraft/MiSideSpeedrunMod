@@ -39,7 +39,7 @@ internal static class ChapterSelectorMenu
                     .SetObjectName($"ChapterSelectorMenuOption_{selectedChapter.Id}")
                     .SetName(selectedChapter.DisplayName)
                     .SetParent(page)
-                    .SetOnClick(() => ChapterSelector.Load(selectedChapter, fullReload: true))
+                    .SetOnClick(() => ChapterSelector.Load(selectedChapter.Key))
                     .CloseOnClick()
                     .SetOrder(-1)
                     .Build();
