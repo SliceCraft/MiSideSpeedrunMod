@@ -1,4 +1,5 @@
 using System;
+using SpeedrunMod.RevealSystems.Colliders;
 using SpeedrunMod.RevealSystems.Triggers;
 using SpeedrunMod.Utils;
 using UnityEngine.SceneManagement;
@@ -28,12 +29,23 @@ internal static class SceneLoadedEvent
             {
                 Triggers.Hide();
             }
+
+            if (Colliders.IsRevealing())
+            {
+                Colliders.Hide();
+            }
         }
         
         if (Triggers.IsRevealing())
         {
             Plugin.Log.LogInfo("Revealing newly loaded triggers");
             Triggers.Reveal();
+        }
+
+        if (Colliders.IsRevealing())
+        {
+            Plugin.Log.LogInfo("Revealing newly loaded colliders");
+            Colliders.Reveal();
         }
     }
 }

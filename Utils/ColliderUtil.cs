@@ -24,6 +24,11 @@ internal static class ColliderUtil
         return reveal;
     }
 
+    internal static Vector3 ResolveLabelPosition(Collider collider)
+    {
+        return collider == null ? Vector3.zero : collider.transform.InverseTransformPoint(collider.bounds.center);
+    }
+
     internal static void Disable(GameObject shape)
     {
         Collider revealCollider = shape.GetComponent<Collider>();
