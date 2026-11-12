@@ -4,6 +4,10 @@ namespace SpeedrunMod.Utils;
 
 internal static class ComponentUtil
 {
+    internal static string GetName(this Component component) => component == null
+        ? "<null>"
+        : $"{component.GetType().Name}/{component.gameObject.name}";
+
     internal static GameObject FindIncludingInactive(string name)
     {
         foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))

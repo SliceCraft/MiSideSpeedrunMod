@@ -1,5 +1,5 @@
 using System;
-using SpeedrunMod.RevealSystems;
+using SpeedrunMod.RevealSystems.Triggers;
 using SpeedrunMod.Utils;
 using UnityEngine.SceneManagement;
 
@@ -26,14 +26,14 @@ internal static class SceneLoadedEvent
 
             if (Triggers.IsRevealing())
             {
-                Triggers.HideTriggers();
+                Triggers.Hide();
             }
         }
         
         if (Triggers.IsRevealing())
         {
             Plugin.Log.LogInfo("Revealing newly loaded triggers");
-            Triggers.RevealTriggers();
+            Triggers.Reveal();
         }
     }
 }

@@ -5,7 +5,7 @@ using SpeedrunMod.Menus.Keybinds;
 using SpeedrunMod.Menus.FastReset;
 using SpeedrunMod.Menus.Overlay;
 using SpeedrunMod.Chapters.Practice;
-using SpeedrunMod.RevealSystems;
+using SpeedrunMod.RevealSystems.Triggers;
 using SpeedrunMod.Toggles;
 using SpeedrunMod.Overlay;
 using SpeedrunMod.Utils;
