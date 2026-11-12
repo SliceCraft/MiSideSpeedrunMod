@@ -1,5 +1,6 @@
 using System;
 using SpeedrunMod.RevealSystems.Colliders;
+using SpeedrunMod.RevealSystems.Interactables;
 using SpeedrunMod.RevealSystems.Triggers;
 using SpeedrunMod.Utils;
 using UnityEngine.SceneManagement;
@@ -34,6 +35,11 @@ internal static class SceneLoadedEvent
             {
                 Colliders.Hide();
             }
+
+            if (Interactables.IsRevealing())
+            {
+                Interactables.Hide();
+            }
         }
         
         if (Triggers.IsRevealing())
@@ -46,6 +52,12 @@ internal static class SceneLoadedEvent
         {
             Plugin.Log.LogInfo("Revealing newly loaded colliders");
             Colliders.Reveal();
+        }
+
+        if (Interactables.IsRevealing())
+        {
+            Plugin.Log.LogInfo("Revealing newly loaded interactables");
+            Interactables.Reveal();
         }
     }
 }
