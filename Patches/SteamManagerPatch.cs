@@ -7,6 +7,7 @@ using SpeedrunMod.Menus.Overlay;
 using SpeedrunMod.Chapters.Practice;
 using SpeedrunMod.RevealSystems.Colliders;
 using SpeedrunMod.RevealSystems.Interactables;
+using SpeedrunMod.RevealSystems.Visuals;
 using SpeedrunMod.RevealSystems.Triggers;
 using SpeedrunMod.Toggles;
 using SpeedrunMod.Overlay;
@@ -34,6 +35,7 @@ internal class SteamManagerPatch
         RevealTriggerToggle.Update();
         RevealColliderToggle.Update();
         RevealInteractableToggle.Update();
+        HideTextureToggle.Update();
         PracticeManager.Update();
         FpsSettingsMenu.Update();
         OverlaySettingsMenu.Update();
@@ -42,5 +44,6 @@ internal class SteamManagerPatch
         Triggers.Update();
         Colliders.Update();
         Interactables.Update();
+        TextureRenderer.Update();
     }
 }

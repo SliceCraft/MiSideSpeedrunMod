@@ -2,6 +2,7 @@ using System;
 using SpeedrunMod.RevealSystems.Colliders;
 using SpeedrunMod.RevealSystems.Interactables;
 using SpeedrunMod.RevealSystems.Triggers;
+using SpeedrunMod.RevealSystems.Visuals;
 using SpeedrunMod.Utils;
 using UnityEngine.SceneManagement;
 
@@ -40,6 +41,11 @@ internal static class SceneLoadedEvent
             {
                 Interactables.Hide();
             }
+
+            if (TextureRenderer.IsActive())
+            {
+                TextureRenderer.Disable();
+            }
         }
         
         if (Triggers.IsRevealing())
@@ -58,6 +64,12 @@ internal static class SceneLoadedEvent
         {
             Plugin.Log.LogInfo("Revealing newly loaded interactables");
             Interactables.Reveal();
+        }
+
+        if (TextureRenderer.IsActive())
+        {
+            Plugin.Log.LogInfo("Hiding newly loaded textures");
+            TextureRenderer.Enable();
         }
     }
 }
