@@ -8,6 +8,7 @@ using SpeedrunMod.RevealSystems;
 using SpeedrunMod.Toggles;
 using SpeedrunMod.Overlay;
 using SpeedrunMod.Utils;
+using UnityEngine;
 
 namespace SpeedrunMod.Patches;
 
@@ -30,6 +31,7 @@ internal class SteamManagerPatch
         PracticeManager.Update();
         FpsSettingsMenu.Update();
         OverlaySettingsMenu.Update();
+        LockMouseToScreen.Update();
         Triggers.Update();
     }
 }
