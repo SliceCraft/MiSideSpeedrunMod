@@ -15,39 +15,48 @@ public static class PracticeMenu
             .Build();
 
         GameMenu startOfGameMenu = StartOfGamePracticeMenu.CreateMenu(menu);
-        
+
         new MenuOptionFactory()
             .SetName("START OF GAME")
             .SetParent(menu)
             .PlaceOptionBefore(menu.MenuOptions.Count - 1)
-            .SetNextLocation(startOfGameMenu) 
+            .SetNextLocation(startOfGameMenu)
             .Build();
-        
+
+        GameMenu theBasementMenu = TheBasementMenu.CreateMenu(menu);
+
+        new MenuOptionFactory()
+            .SetName("THE BASEMENT")
+            .SetParent(menu)
+            .PlaceOptionBefore(menu.MenuOptions.Count - 1)
+            .SetNextLocation(theBasementMenu)
+            .Build();
+
         GameMenu dummiesPuzzlesMenu = DummiesPuzzlesMenu.CreateMenu(menu);
-        
+
         new MenuOptionFactory()
             .SetName("DUMMIES AND FORGOTTEN PUZZLES")
             .SetParent(menu)
             .PlaceOptionBefore(menu.MenuOptions.Count - 1)
             .SetNextLocation(dummiesPuzzlesMenu)
             .Build();
-        
+
         GameMenu readingBooksMenu = ReadingBooksMenu.CreateMenu(menu);
-        
+
         new MenuOptionFactory()
             .SetName("READING BOOKS, DESTROYING GLITCHES")
             .SetParent(menu)
             .PlaceOptionBefore(menu.MenuOptions.Count - 1)
-            .SetNextLocation(readingBooksMenu) 
+            .SetNextLocation(readingBooksMenu)
             .Build();
-        
-        
+
+
         // Disabled for now until I figure out how to make this work
         // new MenuOptionFactory()
         //     .SetName("MAKE MANNEQUIN")
         //     .SetParent(menu)
         //     .PlaceOptionBefore(menu.MenuOptions.Count - 1)
-        //     .SetNextLocation(menu) 
+        //     .SetNextLocation(menu)
         //     .SetOnClick(LoadMakeMannequin)
         //     .Build();
 

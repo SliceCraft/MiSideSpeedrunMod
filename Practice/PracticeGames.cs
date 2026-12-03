@@ -6,6 +6,7 @@ public enum PracticeGames
     FullRunStartOfGame,
     FullTamagotchiRun,
     TamagotchiCutting, // 2DCutting
+    FullTheBasement,
     MakeMannequin,
     ConnectTheDots,
     FullMilaRun,
