@@ -11,9 +11,18 @@ namespace SpeedrunMod.Menus;
 public static class ModMenu
 {
     private static bool Outdated => VersionChecker.UpdateAvailable;
-    
+
     public static void CreateMenu(GameMenu menu)
     {
+        GameMenu generalMenu = GeneralMenu.CreateMenu(menu);
+
+        new MenuOptionFactory()
+            .SetName("GENERAL")
+            .SetParent(menu)
+            .PlaceOptionBefore(menu.MenuOptions.Count - 1)
+            .SetNextLocation(generalMenu)
+            .Build();
+
         GameMenu practiceMenu = PracticeMenu.CreateMenu(menu);
 
         new MenuOptionFactory()
@@ -81,7 +90,7 @@ public static class ModMenu
             .SetOnClick(OpenGithub)
             .Build();
     }
-    
+
     private static void OpenGithub()
     {
         Application.OpenURL(

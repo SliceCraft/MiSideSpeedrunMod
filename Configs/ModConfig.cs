@@ -5,6 +5,7 @@ namespace SpeedrunMod.Configs;
 internal static class ModConfig
 {
     internal static ConfigEntry<bool> EnableDialogueSkip;
+    internal static ConfigEntry<bool> LockMouseToScreen;
     internal static ConfigEntry<bool> EnableCappieRingSkip;
 
     internal static void Initialize(ConfigFile configFile)
@@ -14,6 +15,12 @@ internal static class ModConfig
             "EnableDialogueSkip",
             false,
             "Enable the dialogue skip on game startup (NOTE: This value is automatically controlled by the mod)");
+
+        LockMouseToScreen = configFile.Bind(
+            "Automatic",
+            "LockMouseToScreen",
+            false,
+            "Lock the mouse to screen instead of letting it leave your screen to go to a different monitor");
 
         EnableCappieRingSkip = configFile.Bind(
             "Skips",
