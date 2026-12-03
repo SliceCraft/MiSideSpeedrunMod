@@ -2,6 +2,7 @@
 using SpeedrunMod.Practice.MakeMannequin;
 using SpeedrunMod.Practice.ReadingBooks;
 using SpeedrunMod.Practice.StartOfGame;
+using SpeedrunMod.Practice.TheBasement;
 using UnityEngine.SceneManagement;
 
 namespace SpeedrunMod.Practice;
@@ -21,6 +22,20 @@ public static class PracticeManager
             case PracticeGames.FullTamagotchiRun:
                 if(scene.name == "Scene 1 - RealRoom") FullTamagotchiRun.QueueLoad();
                 if(scene.name == "Scene 2 - InGame") FullTamagotchiRun.LoadChapter();
+                break;
+            case PracticeGames.FullTheBasement:
+                // For some reason when reloading the same scene the player is in a really weird state
+                // so instead we load a different scene like Scene 1 and then as soon as that scene has loaded
+                // we load the actual scene we want and continue like normal-ish
+                if (scene.name == "Scene 7 - Backrooms")
+                {
+                    SceneManager.UnloadScene("Scene 6 - BasementFirst");
+                    GlobalGame.LoadingLevel = "Scene 1 - RealRoom";
+                    SceneManager.LoadScene("SceneLoading");
+                } else if (scene.name == "Scene 1 - RealRoom")
+                {
+                    FullTheBasement.StartRun();
+                }
                 break;
             case PracticeGames.MakeMannequin:
                 if(scene.name == "Scene 10 - ManekenWorld") MannequinMinigame.QueueLoad();
@@ -53,6 +68,9 @@ public static class PracticeManager
                 break;
             case PracticeGames.FullTamagotchiRun:
                 FullTamagotchiRun.Update();
+                break;
+            case PracticeGames.FullTheBasement:
+                FullTheBasement.Update();
                 break;
             case PracticeGames.MakeMannequin:
                 MannequinMinigame.Update();
