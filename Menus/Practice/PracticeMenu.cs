@@ -54,13 +54,14 @@ public static class PracticeMenu
             .Build();
         
         
-        new MenuOptionFactory()
-            .SetName("MAKE MANNEQUIN")
-            .SetParent(menu)
-            .PlaceOptionBefore(menu.MenuOptions.Count - 1)
-            .SetNextLocation(menu)
-            .SetOnClick(() => ChapterSelector.Load(ChapterKey.ManekenWorld, MinigameKey.MakeMannequin))
-            .Build();
+        // Disabled for now until I figure out how to make this work
+        // new MenuOptionFactory()
+        //     .SetName("MAKE MANNEQUIN")
+        //     .SetParent(menu)
+        //     .PlaceOptionBefore(menu.MenuOptions.Count - 1)
+        //     .SetNextLocation(menu)
+        //     .SetOnClick(() => ChapterSelector.Load(ChapterKey.ManekenWorld, MinigameKey.MakeMannequin))
+        //     .Build();
 
         return menu;
     }

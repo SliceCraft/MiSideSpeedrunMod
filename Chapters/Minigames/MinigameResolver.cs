@@ -15,11 +15,11 @@ internal static class MinigameResolver
     static MinigameResolver()
     {
         Register(MinigameKey.None, sceneName: string.Empty, isFastReloadable: false);
-        Register(MinigameKey.TamagotchiCutting, "Scene 1 - RealRoom", isFastReloadable: true);
-        Register(MinigameKey.TamagotchiFull, "Scene 1 - RealRoom", isFastReloadable: true);
+        Register(MinigameKey.TamagotchiCutting, "Scene 1 - RealRoom", isFastReloadable: false);
+        Register(MinigameKey.TamagotchiFull, "Scene 1 - RealRoom", isFastReloadable: false);
         Register(MinigameKey.MakeMannequin, "Scene 10 - ManekenWorld", isFastReloadable: false);
-        Register(MinigameKey.ConnectTheDots, "Scene 11 - Backrooms", isFastReloadable: true);
-        Register(MinigameKey.MilaMinigames, "Scene 19 - Glasses", isFastReloadable: true);
+        Register(MinigameKey.ConnectTheDots, "Scene 11 - Backrooms", isFastReloadable: false);
+        Register(MinigameKey.MilaMinigames, "Scene 19 - Glasses", isFastReloadable: false);
         Register(MinigameKey.FullTheBasement, "Scene 6 - BasementFirst", isFastReloadable: false);
     }
 
