@@ -2,6 +2,7 @@ using MenuLib.API;
 using MenuLib.API.Factories;
 using SpeedrunMod.Menus.FastReset;
 using SpeedrunMod.Menus.Frames;
+using SpeedrunMod.Menus.Hitboxes;
 using SpeedrunMod.Menus.Overlay;
 using SpeedrunMod.Menus.Practice;
 using SpeedrunMod.Utils;
@@ -67,6 +68,15 @@ public static class ModMenu
             .SetParent(menu)
             .PlaceOptionBefore(menu.MenuOptions.Count - 1)
             .SetNextLocation(fastResetSettingsMenu)
+            .Build();
+
+        GameMenu hitboxesSettingsMenu = HitboxesSettingsMenu.CreateMenu(menu);
+
+        new MenuOptionFactory()
+            .SetName("HITBOXES")
+            .SetParent(menu)
+            .PlaceOptionBefore(menu.MenuOptions.Count - 1)
+            .SetNextLocation(hitboxesSettingsMenu)
             .Build();
 
         GameMenu skipsSettingsMenu = SkipsSettingsMenu.CreateMenu(menu);

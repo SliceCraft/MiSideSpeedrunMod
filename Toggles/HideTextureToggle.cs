@@ -1,3 +1,4 @@
+using SpeedrunMod.Configs;
 using SpeedrunMod.Notifications;
 using SpeedrunMod.RevealSystems.Visuals;
 using UnityEngine;
@@ -8,7 +9,7 @@ internal static class HideTextureToggle
 {
     internal static void Update()
     {
-        if (!Input.GetKey(KeyCode.LeftAlt) || !Input.GetKeyDown(KeyCode.T))
+        if (!Input.GetKey(KeyCode.LeftAlt) || !Input.GetKeyDown(HitboxesConfig.TextureHideRevealKey.Value))
         {
             return;
         }

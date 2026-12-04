@@ -1,3 +1,4 @@
+using SpeedrunMod.Configs;
 using SpeedrunMod.Notifications;
 using SpeedrunMod.RevealSystems.Colliders;
 using UnityEngine;
@@ -8,7 +9,7 @@ internal static class RevealColliderToggle
 {
     internal static void Update()
     {
-        if (!Input.GetKey(KeyCode.LeftAlt) || !Input.GetKeyDown(KeyCode.H))
+        if (!Input.GetKey(KeyCode.LeftAlt) || !Input.GetKeyDown(HitboxesConfig.ColliderRevealKey.Value))
         {
             return;
         }

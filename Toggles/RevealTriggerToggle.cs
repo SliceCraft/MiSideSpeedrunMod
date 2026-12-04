@@ -1,4 +1,6 @@
 ﻿using SpeedrunMod.Notifications;
+using SpeedrunMod.Configs;
+using SpeedrunMod.Menus.Hitboxes;
 using SpeedrunMod.RevealSystems.Triggers;
 
 namespace SpeedrunMod.Toggles;
@@ -7,7 +9,10 @@ internal static class RevealTriggerToggle
 {
     internal static void Update()
     {
-        if (!UnityEngine.Input.GetKey(UnityEngine.KeyCode.LeftAlt) || !UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.O))
+        // Use the existing hitboxes update path to clear a capture when the menu closes.
+        HitboxesSettingsMenu.CancelCaptureIfHidden();
+        if (!UnityEngine.Input.GetKey(UnityEngine.KeyCode.LeftAlt) ||
+            !UnityEngine.Input.GetKeyDown(HitboxesConfig.TriggerRevealKey.Value))
         {
             return;
         }

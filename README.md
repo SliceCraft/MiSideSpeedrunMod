@@ -49,6 +49,8 @@ Covered Softlock Fixes (dialogue-skip / stuck progression):
 - **Ghostly chapter load** — main-menu load or restart into Ghost Mita no longer spawns you out of bounds in the void
 
 ## Reveal tools
+The shortcuts below are the defaults. Change the tool keys in `Settings->Mods->Speedrun Mod->HITBOXES`; `Left Alt` stays fixed.
+
 - **Trigger reveal** (`Left Alt + O`) toggles game-trigger volumes and labels.
 - **Collider reveal** (`Left Alt + H`) cycles primitive colliders, mesh colliders, all colliders, then off.
 - **Interactable reveal** (`Left Alt + I`) toggles interactable volumes with range colours and distance labels.
@@ -64,7 +66,7 @@ A main-menu visit turns all four tools off and restores hidden textures. This al
     <th>Description</th>
   </tr>
   <tr>
-    <td>Alt + O</td>
+    <td>Left Alt + O (default)</td>
     <td>Toggle Triggers</td>
     <td>This toggle will change whether or not you can see in game triggers.</td>
   </tr>

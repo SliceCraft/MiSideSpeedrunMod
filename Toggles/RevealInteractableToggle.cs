@@ -1,3 +1,4 @@
+using SpeedrunMod.Configs;
 using SpeedrunMod.Notifications;
 using SpeedrunMod.RevealSystems.Interactables;
 using UnityEngine;
@@ -8,7 +9,7 @@ internal static class RevealInteractableToggle
 {
     internal static void Update()
     {
-        if (!Input.GetKey(KeyCode.LeftAlt) || !Input.GetKeyDown(KeyCode.I))
+        if (!Input.GetKey(KeyCode.LeftAlt) || !Input.GetKeyDown(HitboxesConfig.InteractableRevealKey.Value))
         {
             return;
         }
