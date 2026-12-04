@@ -48,6 +48,14 @@ Covered Softlock Fixes (dialogue-skip / stuck progression):
 - **Ghostly puzzle** — sit-to-glue picture pieces are always interactable
 - **Ghostly chapter load** — main-menu load or restart into Ghost Mita no longer spawns you out of bounds in the void
 
+## Reveal tools
+- **Trigger reveal** (`Left Alt + O`) toggles game-trigger volumes and labels.
+- **Collider reveal** (`Left Alt + H`) cycles primitive colliders, mesh colliders, all colliders, then off.
+- **Interactable reveal** (`Left Alt + I`) toggles interactable volumes with range colours and distance labels.
+- **Texture-hide reveal** (`Left Alt + T`) cycles hiding textures on primitive colliders, mesh colliders, all colliders, all renderers, then restores them.
+
+A main-menu visit turns all four tools off and restores hidden textures. This also applies when a chapter reset passes through the main menu.
+
 ## Toggles
  <table>
   <tr>
