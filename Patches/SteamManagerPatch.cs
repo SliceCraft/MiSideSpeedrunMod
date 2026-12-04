@@ -2,8 +2,9 @@ using HarmonyLib;
 using SpeedrunMod.Notifications;
 using SpeedrunMod.Menus.Frames;
 using SpeedrunMod.Menus.Keybinds;
+using SpeedrunMod.Menus.FastReset;
 using SpeedrunMod.Menus.Overlay;
-using SpeedrunMod.Practice;
+using SpeedrunMod.Chapters.Practice;
 using SpeedrunMod.RevealSystems;
 using SpeedrunMod.Toggles;
 using SpeedrunMod.Overlay;
@@ -23,6 +24,7 @@ internal class SteamManagerPatch
         VersionText.Update();
         OverlayManager.Update();
         KeybindCapture.Update();
+        FastResetToggle.Update();
         OverlayToggle.Update();
         FpsOverrideToggle.Update();
         FpsUncapToggle.Update();
@@ -32,6 +34,7 @@ internal class SteamManagerPatch
         FpsSettingsMenu.Update();
         OverlaySettingsMenu.Update();
         LockMouseToScreen.Update();
+        FastResetSettingsMenu.Update();
         Triggers.Update();
     }
 }

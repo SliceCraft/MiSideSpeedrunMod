@@ -1,5 +1,4 @@
-﻿using System;
-using SpeedrunMod.Practice;
+using System;
 using SpeedrunMod.RevealSystems;
 using SpeedrunMod.Utils;
 using UnityEngine.SceneManagement;
@@ -24,18 +23,17 @@ internal static class SceneLoadedEvent
         if (scene.name == "SceneMenu")
         {
             VersionText.Start();
-            PracticeManager.SelectedGame = PracticeGames.None;
 
             if (Triggers.IsRevealing())
             {
                 Triggers.HideTriggers();
             }
         }
+        
         if (Triggers.IsRevealing())
         {
             Plugin.Log.LogInfo("Revealing newly loaded triggers");
             Triggers.RevealTriggers();
         }
-        PracticeManager.OnSceneLoad(scene);
     }
 }

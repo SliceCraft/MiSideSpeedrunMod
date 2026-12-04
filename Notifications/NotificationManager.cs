@@ -171,7 +171,6 @@ internal static class NotificationManager
                 "Tried finding hint screen but a GameController couldn't be found.",
                 context: $"{nameof(NotificationManager)}.EnsureGameControllerObject",
                 throttleSeconds: 30);
-            
             return false;
         }
 
@@ -191,7 +190,6 @@ internal static class NotificationManager
                 "Tried finding hint screen but an interface couldn't be found in the GameController.",
                 context: $"{nameof(NotificationManager)}.EnsureInterfaceObject",
                 throttleSeconds: 30);
-            
             return false;
         }
 
@@ -211,7 +209,6 @@ internal static class NotificationManager
                 "Tried finding hint screen but was unable to find it in the GameController.",
                 context: $"{nameof(NotificationManager)}.EnsureHintScreenObject",
                 throttleSeconds: 30);
-            
             return false;
         }
 

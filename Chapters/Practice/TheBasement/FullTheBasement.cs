@@ -1,21 +1,25 @@
-﻿using UnityEngine;
-using UnityEngine.SceneManagement;
+﻿using SpeedrunMod.Chapters.Minigames;
+using UnityEngine;
 
-namespace SpeedrunMod.Practice.TheBasement;
+namespace SpeedrunMod.Chapters.Practice.TheBasement;
 
-public class FullTheBasement
+internal class FullTheBasement : IMinigameRun
 {
-    private static bool _cleanupQueued;
+    private bool _cleanupQueued;
 
-    public static void StartRun()
+    public void Begin() => _cleanupQueued = true;
+
+    public void OnChapterResolved(GameChapter chapter)
     {
-        _cleanupQueued = true;
-        PracticeManager.SelectedGame = PracticeGames.FullTheBasement;
-        GlobalGame.LoadingLevel = "Scene 6 - BasementFirst";
-        SceneManager.LoadScene("SceneLoading");
+        if (chapter.Key == ChapterKey.BeyondTheWorld || chapter.Key == ChapterKey.Cappie)
+        {
+            // Use the full chapter reload to clear the player state before looping,
+            // rather than the upstream detour through the real room.
+            ChapterSelector.Load(ChapterKey.TheBasement, MinigameKey.FullTheBasement);
+        }
     }
 
-    public static void Update()
+    public void Tick()
     {
         // We try to turn the door back on so everything looks normal but this door won't be available in the first few frames
         // so we just continually try until it does show up.

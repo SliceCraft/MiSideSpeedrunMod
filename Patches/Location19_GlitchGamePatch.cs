@@ -1,8 +1,7 @@
-﻿using HarmonyLib;
-using SpeedrunMod.Practice;
-using SpeedrunMod.Practice.ReadingBooks;
-using UnityEngine;
-using UnityEngine.Events;
+using HarmonyLib;
+using SpeedrunMod.Chapters;
+using SpeedrunMod.Chapters.Minigames;
+using SpeedrunMod.Chapters.Practice.ReadingBooks;
 
 namespace SpeedrunMod.Patches;
 
@@ -13,7 +12,7 @@ public class Location19_GlitchGamePatch
     [HarmonyPrefix]
     public static void StopGamePatch(Location19_GlitchGame __instance)
     {
-        if (PracticeManager.SelectedGame == PracticeGames.MilaMinigames)
+        if (ChapterSelector.CurrentMinigame != null && ChapterSelector.CurrentMinigame.Key == MinigameKey.MilaMinigames)
         {
             MilaMinigames.GameEnded(__instance);
         }

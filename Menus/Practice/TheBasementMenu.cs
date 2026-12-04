@@ -1,7 +1,7 @@
 ﻿using MenuLib.API;
 using MenuLib.API.Factories;
-using SpeedrunMod.Practice.StartOfGame;
-using SpeedrunMod.Practice.TheBasement;
+using SpeedrunMod.Chapters;
+using SpeedrunMod.Chapters.Minigames;
 
 namespace SpeedrunMod.Menus.Practice;
 
@@ -19,7 +19,7 @@ public class TheBasementMenu
             .SetParent(menu)
             .PlaceOptionBefore(menu.MenuOptions.Count - 1)
             .SetNextLocation(menu)
-            .SetOnClick(FullTheBasement.StartRun)
+            .SetOnClick(() => ChapterSelector.Load(ChapterKey.TheBasement, MinigameKey.FullTheBasement))
             .Build();
 
         return menu;
