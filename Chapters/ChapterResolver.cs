@@ -37,7 +37,12 @@ internal static class ChapterResolver
 
         Register(ChapterKey.ThingsGetWeird, "THINGS GET WEIRD", "Scene 4 - StartSecret", order: 4);
         Register(ChapterKey.ThingsGetScary, "THINGS GET WEIRD (HORROR)", "Scene 5 - StartHorror", order: 5);
-        Register(ChapterKey.TheBasement, "THE BASEMENT", "Scene 6 - BasementFirst", order: 6);
+        Register(
+            ChapterKey.TheBasement,
+            "THE BASEMENT",
+            "Scene 6 - BasementFirst",
+            order: 6,
+            supportedMinigames: new[] { MinigameKey.FullTheBasement });
         Register(ChapterKey.BeyondTheWorld, "BEYOND THE WORLD", "Scene 7 - Backrooms", order: 7);
         Register(ChapterKey.Cappie, "CAPPIE", "Scene 7 - Backrooms", order: 8, levelLoad: 1);
         Register(ChapterKey.TheLoop, "THE LOOP", "Scene 8 - ReRooms", order: 9);

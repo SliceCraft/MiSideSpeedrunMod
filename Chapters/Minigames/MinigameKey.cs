@@ -8,4 +8,5 @@ public enum MinigameKey
     MakeMannequin = 3,
     ConnectTheDots = 4,
     MilaMinigames = 5,
+    FullTheBasement = 6,
 }

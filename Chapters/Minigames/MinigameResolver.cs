@@ -20,6 +20,7 @@ internal static class MinigameResolver
         Register(MinigameKey.MakeMannequin, "Scene 10 - ManekenWorld", isFastReloadable: false);
         Register(MinigameKey.ConnectTheDots, "Scene 11 - Backrooms", isFastReloadable: true);
         Register(MinigameKey.MilaMinigames, "Scene 19 - Glasses", isFastReloadable: true);
+        Register(MinigameKey.FullTheBasement, "Scene 6 - BasementFirst", isFastReloadable: false);
     }
 
     private static void Register(MinigameKey key, string sceneName, bool isFastReloadable = false)

@@ -26,6 +26,15 @@ public static class PracticeMenu
             .SetNextLocation(startOfGameMenu) 
             .Build();
         
+        GameMenu theBasementMenu = TheBasementMenu.CreateMenu(menu);
+
+        new MenuOptionFactory()
+            .SetName("THE BASEMENT")
+            .SetParent(menu)
+            .PlaceOptionBefore(menu.MenuOptions.Count - 1)
+            .SetNextLocation(theBasementMenu)
+            .Build();
+
         GameMenu dummiesPuzzlesMenu = DummiesPuzzlesMenu.CreateMenu(menu);
         
         new MenuOptionFactory()

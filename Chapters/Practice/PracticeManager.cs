@@ -3,6 +3,7 @@ using SpeedrunMod.Chapters.Practice.DummiesPuzzles;
 using SpeedrunMod.Chapters.Practice.MakeMannequin;
 using SpeedrunMod.Chapters.Practice.ReadingBooks;
 using SpeedrunMod.Chapters.Practice.StartOfGame;
+using SpeedrunMod.Chapters.Practice.TheBasement;
 
 namespace SpeedrunMod.Chapters.Practice;
 
@@ -50,6 +51,7 @@ public static class PracticeManager
         MinigameKey.MakeMannequin => new MannequinMinigame(),
         MinigameKey.ConnectTheDots => new ConnectTheDotsMinigame(),
         MinigameKey.MilaMinigames => new MilaMinigames(),
+        MinigameKey.FullTheBasement => new FullTheBasement(),
         _ => null,
     };
 }
