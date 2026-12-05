@@ -5,7 +5,10 @@ using SpeedrunMod.Menus.Keybinds;
 using SpeedrunMod.Menus.FastReset;
 using SpeedrunMod.Menus.Overlay;
 using SpeedrunMod.Chapters.Practice;
-using SpeedrunMod.RevealSystems;
+using SpeedrunMod.RevealSystems.Colliders;
+using SpeedrunMod.RevealSystems.Interactables;
+using SpeedrunMod.RevealSystems.Visuals;
+using SpeedrunMod.RevealSystems.Triggers;
 using SpeedrunMod.Toggles;
 using SpeedrunMod.Overlay;
 using SpeedrunMod.Utils;
@@ -30,11 +33,17 @@ internal class SteamManagerPatch
         FpsUncapToggle.Update();
         EnableRunToggle.Update();
         RevealTriggerToggle.Update();
+        RevealColliderToggle.Update();
+        RevealInteractableToggle.Update();
+        HideTextureToggle.Update();
         PracticeManager.Update();
         FpsSettingsMenu.Update();
         OverlaySettingsMenu.Update();
         LockMouseToScreen.Update();
         FastResetSettingsMenu.Update();
         Triggers.Update();
+        Colliders.Update();
+        Interactables.Update();
+        TextureRenderer.Update();
     }
 }

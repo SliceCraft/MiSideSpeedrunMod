@@ -1,5 +1,8 @@
 using System;
-using SpeedrunMod.RevealSystems;
+using SpeedrunMod.RevealSystems.Colliders;
+using SpeedrunMod.RevealSystems.Interactables;
+using SpeedrunMod.RevealSystems.Triggers;
+using SpeedrunMod.RevealSystems.Visuals;
 using SpeedrunMod.Utils;
 using UnityEngine.SceneManagement;
 
@@ -26,14 +29,47 @@ internal static class SceneLoadedEvent
 
             if (Triggers.IsRevealing())
             {
-                Triggers.HideTriggers();
+                Triggers.Hide();
+            }
+
+            if (Colliders.IsRevealing())
+            {
+                Colliders.Hide();
+            }
+
+            if (Interactables.IsRevealing())
+            {
+                Interactables.Hide();
+            }
+
+            if (TextureRenderer.IsActive())
+            {
+                TextureRenderer.Disable();
             }
         }
         
         if (Triggers.IsRevealing())
         {
             Plugin.Log.LogInfo("Revealing newly loaded triggers");
-            Triggers.RevealTriggers();
+            Triggers.Reveal();
+        }
+
+        if (Colliders.IsRevealing())
+        {
+            Plugin.Log.LogInfo("Revealing newly loaded colliders");
+            Colliders.Reveal();
+        }
+
+        if (Interactables.IsRevealing())
+        {
+            Plugin.Log.LogInfo("Revealing newly loaded interactables");
+            Interactables.Reveal();
+        }
+
+        if (TextureRenderer.IsActive())
+        {
+            Plugin.Log.LogInfo("Hiding newly loaded textures");
+            TextureRenderer.Enable();
         }
     }
 }

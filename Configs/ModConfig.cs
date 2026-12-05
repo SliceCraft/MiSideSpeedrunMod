@@ -33,5 +33,6 @@ internal static class ModConfig
         OverlayConfig.Initialize(configFile);
         SoftlockConfig.Initialize(configFile);
         FastResetConfig.Initialize(configFile);
+        HitboxesConfig.Initialize(configFile);
     }
 }
