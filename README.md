@@ -13,6 +13,12 @@ In the main menu you can go to `Settings->Mods->Speedrun Mod->Refresh Rate` to c
 Using refresh rate above `540 Hz` will invalidate the run.  
 The mod also shows periodic refresh-rate notifications in-game.
 
+## Performance
+In the main menu you can go to `Settings->Mods->Speedrun Mod->Performance` to lower the graphics load on a weak PC.  
+Every row starts at `Game`, which changes nothing.  
+Performance settings never change FPS or VSync: those stay with `FPS settings`, `Refresh rate` and the game's own options.  
+Resolution scale works in full screen only. Before you remove the mod, set resolution scale back to 100% (or pick your resolution again in the game's settings).  
+
 ## Overlay
 In the main menu you can go to `Settings->Mods->Speedrun Mod->Overlay` to configure and inspect the debug overlay.  
 By default the overlay toggle hotkey is `F4` (configurable in the overlay menu).

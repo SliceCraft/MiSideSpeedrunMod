@@ -50,6 +50,15 @@ public static class ModMenu
             .SetNextLocation(refreshRateSettingsMenu)
             .Build();
 
+        GameMenu performanceSettingsMenu = PerformanceSettingsMenu.CreateMenu(menu);
+
+        new MenuOptionFactory()
+            .SetName("PERFORMANCE")
+            .SetParent(menu)
+            .PlaceOptionBefore(menu.MenuOptions.Count - 1)
+            .SetNextLocation(performanceSettingsMenu)
+            .Build();
+
         GameMenu debugSettingsMenu = OverlaySettingsMenu.CreateMenu(menu);
 
         new MenuOptionFactory()
