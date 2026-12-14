@@ -37,5 +37,6 @@ internal static class SceneLoadedEvent
             Triggers.RevealTriggers();
         }
         PracticeManager.OnSceneLoad(scene);
+        VersionTextInLoadingScene.OnSceneLoad(scene);
     }
 }
